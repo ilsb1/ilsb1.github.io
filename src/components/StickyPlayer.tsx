@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { getDisplayUnitNumber } from "../data/listenings";
 import { usePlayer } from "../player/PlayerContext";
 
 const formatTime = (seconds: number): string => {
@@ -134,7 +135,7 @@ export default function StickyPlayer() {
           <p className="sticky-player__title">{currentTrack.title}</p>
           {isPhoneViewport ? null : (
             <p className="sticky-player__sub">
-              Unit {currentTrack.unit} · {isReady ? "Ready" : "Loading"}
+              Unit {getDisplayUnitNumber(currentTrack.unit)} · {isReady ? "Ready" : "Loading"}
             </p>
           )}
         </div>

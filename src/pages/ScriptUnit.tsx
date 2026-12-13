@@ -1,5 +1,7 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
+import { IconArrowLeft, IconPlay } from "../components/icons";
+import ListeningVisual from "../components/ListeningVisual";
 import { usePage } from "../content/pageContent";
 import SiteBlocks from "../content/SiteBlocks";
 import { unitScripts } from "../data/listeningScripts";
@@ -28,22 +30,18 @@ export default function ScriptUnit() {
   return (
     <div className="unit-page script-unit-page">
       <Link to="/listening-scripts" className="back-link" aria-label="Back to listening scripts">
-        ← Back to Listening Scripts
+        <IconArrowLeft /> Back to Listening Scripts
       </Link>
 
-      <header className="page-header script-page-header">
-        <h2 className="page-title">{page.text("title") || `Unit ${displayUnitNum}`}</h2>
-        {page.text("subtitle") ? <p className="page-subtitle script-title">{page.text("subtitle")}</p> : null}
-      </header>
-
-      <section className="script-track-links" aria-label="Related listening tracks">
-        <h3 className="script-track-links__title">Related listening tracks</h3>
-        <div className="script-track-links__list">
+      <header className="listening-layout">
+        <ListeningVisual unit={displayUnitNum} title={page.text("title") || `Unit ${displayUnitNum}`} />
+        <div className="listening-details">
+          {page.text("subtitle") && <p className="script-title">{page.text("subtitle")}</p>}
           <Link to={`/unit/${script.unit}`} className="script-track-link">
-            Open Unit {displayUnitNum} Listening Tracks
+            <IconPlay /> Open Unit {displayUnitNum} Listening Tracks
           </Link>
         </div>
-      </section>
+      </header>
 
       <article className="script-reader" aria-label={`Listening script for unit ${script.unit}`}>
         {script.blocks.map((block, idx) => {

@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { UnitCard } from "../components/ListeningVisual";
 import { usePage } from "../content/pageContent";
 import RichText from "../content/RichText";
 import SiteBlocks from "../content/SiteBlocks";
@@ -42,20 +43,11 @@ export default function Listenings() {
 
       <RichText className="page-intro rich-text" html={page.html("intro")} />
 
-      <div className="units-grid" role="list">
+      <ul className="units-grid" role="list">
         {displayUnits.map(({ displayUnitNumber, internalUnitId }) => (
-          <Link
-            key={internalUnitId}
-            to={`/unit/${internalUnitId}`}
-            className="unit-card"
-            role="listitem"
-            aria-label={`Unit ${displayUnitNumber}`}
-          >
-            <div className="unit-number">Unit {displayUnitNumber}</div>
-            <div className="unit-arrow" aria-hidden="true">→</div>
-          </Link>
+          <UnitCard key={internalUnitId} unit={displayUnitNumber} to={`/unit/${internalUnitId}`} />
         ))}
-      </div>
+      </ul>
 
       <SiteBlocks blocks={page.blocks} />
     </div>

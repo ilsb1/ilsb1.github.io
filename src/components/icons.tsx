@@ -97,6 +97,18 @@ export const IconAudio = (p: IconProps) => (
   </Icon>
 );
 
+export const IconWave = (p: IconProps) => (
+  <Icon {...p} strokeWidth={2.4}>
+    <path d="M2 10v4M6 6v12M10 3v18M14 8v8M18 5v14M22 10v4" />
+  </Icon>
+);
+
+export const IconExpand = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5" />
+  </Icon>
+);
+
 export const IconFile = (p: IconProps) => (
   <Icon {...p}>
     <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />

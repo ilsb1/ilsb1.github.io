@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { UnitCard } from "../components/ListeningVisual";
 import { usePage } from "../content/pageContent";
 import RichText from "../content/RichText";
 import SiteBlocks from "../content/SiteBlocks";
@@ -24,24 +25,13 @@ export default function ListeningScripts() {
 
       <RichText className="page-intro rich-text" html={page.html("intro")} />
 
-      <div className="units-grid" role="list">
+      <ul className="units-grid" role="list">
         {displayUnits
           .filter(({ internalUnitId }) => scriptUnitNumbers.includes(internalUnitId))
           .map(({ displayUnitNumber, internalUnitId }) => (
-          <Link
-            key={internalUnitId}
-            to={`/scripts/unit/${internalUnitId}`}
-            className="unit-card"
-            role="listitem"
-            aria-label={`Open script for Unit ${displayUnitNumber}`}
-          >
-            <div className="unit-number">Unit {displayUnitNumber}</div>
-            <div className="unit-arrow" aria-hidden="true">
-              →
-            </div>
-          </Link>
-        ))}
-      </div>
+            <UnitCard key={internalUnitId} unit={displayUnitNumber} to={`/scripts/unit/${internalUnitId}`} />
+          ))}
+      </ul>
 
       <SiteBlocks blocks={page.blocks} />
     </div>
